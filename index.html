@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Glam Beauty Salon | Online Booking</title>
+<title>NOVVA Beauty Appointment Request</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial}
 body{background:#fdf2f8;color:#333;min-height:100vh;display:flex;justify-content:center;padding:16px}
@@ -49,13 +49,13 @@ input:focus,select:focus{border-color:#ec4899;outline:none}
 <body>
 <div class="container">
 <div class="header">
-<h1>Apis Beauty London</h1>
-<p>⭐ 4.9 | Open Mon-Sat 9AM-7PM | New York</p>
+<h1 id="salonTitle">Your Beauty Salon</h1>
+<p id="salonDetails">Hair · Nails · Facial · Appointment requests</p>
 <div class="badges"><div class="badge">Hair</div><div class="badge">Nails</div><div class="badge">Facial</div></div>
 </div>
 <div class="contact-row">
 <a class="call-btn" href="javascript:void(0)" onclick="openCallModal()" id="callBtn">📞 Call Now</a>
-<a class="wa-btn" id="waTopBtn" href="https://wa.me/4474484050917" target="_blank">WhatsApp</a>
+<a class="wa-btn" id="waTopBtn" href="#" target="_blank" rel="noopener">WhatsApp</a>
 </div>
 <div class="section">
 <h2>1. Choose Service</h2>
@@ -76,15 +76,6 @@ input:focus,select:focus{border-color:#ec4899;outline:none}
 <input id="cDate" type="date">
 <label>Time - Tap to Select</label>
 <div class="times" id="times">
-<div class="time" data-time="00:00">00:00</div>
-<div class="time" data-time="01:00">01:00</div>
-<div class="time" data-time="02:00">02:00</div>
-<div class="time" data-time="03:00">03:00</div>
-<div class="time" data-time="04:00">04:00</div>
-<div class="time" data-time="05:00">05:00</div>
-<div class="time" data-time="06:00">06:00</div>
-<div class="time" data-time="07:00">07:00</div>
-<div class="time" data-time="08:00">08:00</div>
 <div class="time" data-time="09:00">09:00</div>
 <div class="time selected" data-time="10:00">10:00</div>
 <div class="time" data-time="11:00">11:00</div>
@@ -96,56 +87,59 @@ input:focus,select:focus{border-color:#ec4899;outline:none}
 <div class="time" data-time="17:00">17:00</div>
 <div class="time" data-time="18:00">18:00</div>
 <div class="time" data-time="19:00">19:00</div>
-<div class="time" data-time="20:00">20:00</div>
-<div class="time" data-time="21:00">21:00</div>
-<div class="time" data-time="22:00">22:00</div>
-<div class="time" data-time="23:00">23:00</div>
 </div>
-<button class="book-btn" onclick="confirmBooking()">Confirm Booking ✓</button>
-<button class="wa-send" onclick="sendLastToWhatsApp()">Send Booking via WhatsApp</button>
+<button class="book-btn" onclick="confirmBooking()">Save Appointment Request</button>
+<button class="wa-send" onclick="sendLastToWhatsApp()">Continue to WhatsApp to Send</button>
 <div class="success" id="successBox"></div>
 </div>
 <div class="section">
-<h2>For Salon Owner</h2>
-<p style="font-size:13px;color:#666">Bookings go straight to your Excel file with neat rows.</p>
-<div><span class="count-badge" id="countBadge">0 bookings saved</span></div>
+<h2>Local request list (this device only)</h2>
+<p style="font-size:13px;color:#666">Requests saved in this browser on this device: export them to an Excel-compatible file. They are not sent to the salon automatically.</p>
+<div><span class="count-badge" id="countBadge">0 appointment requests saved</span></div>
 <button class="excel-btn" onclick="downloadExcel()">⬇ Download Excel (.xls)</button>
 </div>
-<div class="footer">Demo booking page • Made for your salon</div>
+<div class="footer">NOVVA · Appointment request page · Sample template — configure salon details, phone number and sample prices before use</div>
 </div>
 <div class="modal-bg" id="callModal">
 <div class="modal">
-<h3>📞 Call Glam Beauty Salon</h3>
+<h3>📞 Contact the salon</h3>
 <p style="font-size:14px;color:#666">Tap below to call us directly</p>
-<div class="big-num" id="displayNum">+447448405091</div>
-<a class="m-btn m-call" id="realCallBtn" href="tel:+4474484050917">Call Now</a>
+<div class="big-num" id="displayNum">Add salon phone number</div>
+<a class="m-btn m-call" id="realCallBtn" href="#">Call Now</a>
 <button class="m-btn m-copy" onclick="copyPhone()">Copy Number</button>
 <button class="m-btn m-close" onclick="closeCallModal()">Close</button>
 </div>
 </div>
 <script>
-const SALON_PHONE = "4474484050917";
-const DISPLAY_PHONE = "+447448405091";
-const SALON_NAME = "Glam Beauty Salon";
+const SALON_NAME = "Your Beauty Salon";
+const SALON_DETAILS = "Hair · Nails · Facial · Appointment requests";
+const SALON_PHONE = ""; // Configure with country code + number, digits only.
+const DISPLAY_PHONE = "Add salon phone number"; // Set the formatted display version too.
 let selectedTime = "10:00";
 let lastBooking = null;
+document.getElementById('salonTitle').textContent = SALON_NAME;
+document.getElementById('salonDetails').textContent = SALON_DETAILS;
 document.getElementById('displayNum').innerText = DISPLAY_PHONE;
-document.getElementById('realCallBtn').href = "tel:+" + SALON_PHONE;
-document.getElementById('callBtn').innerText = "📞 " + DISPLAY_PHONE;
-document.getElementById('waTopBtn').href = "https://wa.me/" + SALON_PHONE + "?text=" + encodeURIComponent("Hi " + SALON_NAME + "! I want to book an appointment.");
-document.getElementById('cDate').min = new Date().toISOString().split('T')[0];
+document.getElementById('callBtn').innerText = '📞 Call salon';
+if (/^\d{8,15}$/.test(SALON_PHONE)) document.getElementById('realCallBtn').href = 'tel:+' + SALON_PHONE;
+document.getElementById('realCallBtn').addEventListener('click', e => { if (!/^\d{8,15}$/.test(SALON_PHONE)) { e.preventDefault(); alert('The salon phone number has not been configured yet.'); } });
+document.getElementById('callBtn').addEventListener('click', e => { if (!/^\d{8,15}$/.test(SALON_PHONE)) { e.preventDefault(); alert('The salon phone number has not been configured yet.'); } });
+document.getElementById('waTopBtn').addEventListener('click', e => { if (!/^\d{8,15}$/.test(SALON_PHONE)) { e.preventDefault(); alert('The salon WhatsApp number has not been configured yet.'); } else { e.currentTarget.href = 'https://wa.me/' + SALON_PHONE + '?text=' + encodeURIComponent('Hi ' + SALON_NAME + '! I would like to request an appointment.'); } });
+function todayLocal(){const n=new Date();return new Date(n.getTime()-n.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+document.getElementById('cDate').min = todayLocal();
 function openCallModal(){document.getElementById('callModal').style.display='flex';}
 function closeCallModal(){document.getElementById('callModal').style.display='none';}
 document.getElementById('callModal').onclick=function(e){if(e.target===this)closeCallModal();};
-function copyPhone(){navigator.clipboard.writeText(DISPLAY_PHONE).then(()=>alert('Copied: '+DISPLAY_PHONE));}
+function copyPhone(){if(!/^\d{8,15}$/.test(SALON_PHONE)){alert('The salon phone number has not been configured yet.');return;} if(navigator.clipboard && navigator.clipboard.writeText){navigator.clipboard.writeText(DISPLAY_PHONE).then(()=>alert('Copied: '+DISPLAY_PHONE)).catch(()=>alert('Please copy the number manually: '+DISPLAY_PHONE));}else{alert('Please copy the number manually: '+DISPLAY_PHONE);}}
 document.querySelectorAll('.svc').forEach(el=>{
 el.onclick=()=>{document.querySelectorAll('.svc').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');document.getElementById('cService').value=el.dataset.name+" - $"+el.dataset.price;}
 });
+document.getElementById('cService').addEventListener('change', e=>{const [name,price]=e.target.value.split(' - $');document.querySelectorAll('.svc').forEach(x=>x.classList.toggle('selected',x.dataset.name===name));});
 document.querySelectorAll('.time').forEach(el=>{
 el.onclick=()=>{document.querySelectorAll('.time').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');selectedTime=el.dataset.time;}
 });
 function getBookings(){try{return JSON.parse(localStorage.getItem('salon_bookings')||'[]')}catch(e){return[]}}
-function updateCount(){const n=getBookings().length;document.getElementById('countBadge').innerText=n+" bookings saved";}
+function updateCount(){const n=getBookings().length;document.getElementById('countBadge').innerText=n+" appointment requests saved";}
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function confirmBooking(){
 const name=document.getElementById('cName').value.trim();
@@ -153,22 +147,24 @@ const phone=document.getElementById('cPhone').value.trim();
 const service=document.getElementById('cService').value;
 const date=document.getElementById('cDate').value;
 if(!name||!phone||!date){alert('Please fill name, phone and date');return}
-const booking={name,phone,service,date,time:selectedTime,created:new Date().toLocaleString()};
-const all=getBookings();all.push(booking);localStorage.setItem('salon_bookings',JSON.stringify(all));
+if(date < todayLocal()){alert('Please choose today or a future date.');return}
+const booking={name,phone,service,date,time:selectedTime,created:new Date().toLocaleString(),status:'Request - not confirmed'};
+const all=getBookings();all.push(booking);try{localStorage.setItem('salon_bookings',JSON.stringify(all));}catch(e){alert('This browser could not save the request. Please check storage settings.');return}
 lastBooking=booking;updateCount();
 const box=document.getElementById('successBox');box.style.display='block';
-box.innerHTML="✅ Booked! <b>"+esc(name)+"</b>, "+esc(service)+" on "+esc(date)+" at "+esc(selectedTime)+". Saved to Excel.";
+box.innerHTML="✅ Request saved on this device for <b>"+esc(name)+"</b>: "+esc(service)+" on "+esc(date)+" at "+esc(selectedTime)+". This is not a confirmed appointment. Continue to WhatsApp and press Send to contact the salon.";
 document.getElementById('cName').value="";document.getElementById('cPhone').value="";
 }
 function sendLastToWhatsApp(){
-if(!lastBooking){alert('Please confirm a booking first');return}
+if(!lastBooking){alert('Please save an appointment request first.');return}
+if(!/^\d{8,15}$/.test(SALON_PHONE)){alert('The salon WhatsApp number has not been configured yet.');return}
 const b=lastBooking;
-const text="New Booking - "+SALON_NAME+"%0AName: "+b.name+"%0APhone: "+b.phone+"%0AService: "+b.service+"%0ADate: "+b.date+"%0ATime: "+b.time;
-window.open("https://wa.me/"+SALON_PHONE+"?text="+text,'_blank');
+const text="Appointment request - "+SALON_NAME+"\nName: "+b.name+"\nPhone: "+b.phone+"\nService: "+b.service+"\nPreferred date: "+b.date+"\nPreferred time: "+b.time+"\nPlease contact me to confirm availability.";
+window.open("https://wa.me/"+SALON_PHONE+"?text="+encodeURIComponent(text),'_blank','noopener');
 }
 function downloadExcel(){
 const rows=getBookings();
-if(!rows.length){alert('No bookings yet to export');return}
+if(!rows.length){alert('No appointment requests saved on this device to export');return}
 let tableRows = rows.map((r,i)=>{
 const bg = (i%2===0) ? '#FFFFFF' : '#FDF2F8';
 return `<tr style="height:28px;background:${bg};">
@@ -182,7 +178,7 @@ return `<tr style="height:28px;background:${bg};">
 </tr>`;
 }).join('');
 const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
-<head><meta charset="UTF-8"><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>Bookings</x:Name><x:WorksheetOptions><x:Print><x:FitToPage/></x:Print></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--></head>
+<head><meta charset="UTF-8"><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>Requests</x:Name><x:WorksheetOptions><x:Print><x:FitToPage/></x:Print></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--></head>
 <body>
 <table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;font-family:Arial;font-size:11pt;">
 <colgroup>
@@ -194,7 +190,7 @@ const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="u
 <col style="width:100px;">
 <col style="width:200px;">
 </colgroup>
-<tr><td colspan="7" style="font-size:16pt;font-weight:bold;text-align:center;background:#FCE7F3;height:36px;border:.5pt solid #D1D5DB;">${esc(SALON_NAME)} - Booking List</td></tr>
+<tr><td colspan="7" style="font-size:16pt;font-weight:bold;text-align:center;background:#FCE7F3;height:36px;border:.5pt solid #D1D5DB;">${esc(SALON_NAME)} - Appointment Requests</td></tr>
 <tr style="background:#EC4899;color:#FFFFFF;font-weight:bold;height:32px;text-align:center;">
 <th style="width:50px;border:.5pt solid #9D174D;">No.</th>
 <th style="width:200px;border:.5pt solid #9D174D;">Customer Name</th>
@@ -208,7 +204,7 @@ ${tableRows}
 </table>
 </body></html>`;
 const blob=new Blob(["\uFEFF"+html],{type:'application/vnd.ms-excel;charset=utf-8'});
-const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='salon-bookings.xls';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='NOVVA-Beauty-Appointment-Requests.xls';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
 }
 updateCount();
 </script>
